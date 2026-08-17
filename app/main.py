@@ -31,6 +31,7 @@ def main():
         )
         if not chat.choices or len(chat.choices) == 0:
             raise RuntimeError("no choices in response")
+        messages.append(chat.choices[0].message)
         print(chat.choices[0].message, file=sys.stderr)
         if not chat.choices[0].message.tool_calls:
             return chat.choices[0].message.content
