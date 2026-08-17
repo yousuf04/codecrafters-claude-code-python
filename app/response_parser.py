@@ -1,10 +1,11 @@
 from tool_definitions import TOOL_MAPPER
 import json
 
-def parse_response(response_message) : 
-    if not response_message.tool_calls :
-        return response_message.content
-    else : 
-        tool_name = response_message.tool_calls[0].function.name
-        tool_args = json.loads(response_message.tool_calls[0].function.arguments)
-        return TOOL_MAPPER[tool_name](**tool_args)
+def parse_tools_response(tool_calls) : 
+    messages = []
+    for tool in tool_calls:
+        tool_name = tool.function.name
+        tool_args = json.loads(tool.function.arguments)
+        content = TOOL_MAPPER[tool_name](**tool_args)
+        messages.append({'role': 'tool', 'tool_call_id' : tool.id, 'content' : content})
+        
