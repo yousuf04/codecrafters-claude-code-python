@@ -34,7 +34,8 @@ def main():
         messages.append(chat.choices[0].message)
         print(chat.choices[0].message, file=sys.stderr)
         if not chat.choices[0].message.tool_calls:
-            return chat.choices[0].message.content
+            print(chat.choices[0].message.content)
+            return
         else :
             messages.extend(parse_tools_response(chat.choices[0].message.tool_calls))
         print(messages, file=sys.stderr)
