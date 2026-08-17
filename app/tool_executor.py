@@ -6,3 +6,7 @@ def execute_read(file_path) :
         return file.read()
     except FileNotFoundError :
         return "Error: The specified file could not be found."
+
+def execute_write(file_path, content) :
+    file = open(file_path, 'w', encoding='utf-8')
+    file.write(content)

@@ -1,4 +1,4 @@
-from tool_executor import execute_read
+from tool_executor import execute_read, execute_write
 
 READ_TOOL_SPEC = {
   "type": "function",
@@ -18,7 +18,30 @@ READ_TOOL_SPEC = {
   }
 }
 
+WRITE_TOOL_SPEC = {
+  "type": "function",
+  "function": {
+    "name": "Write",
+    "description": "Write content to a file",
+    "parameters": {
+      "type": "object",
+      "required": ["file_path", "content"],
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "description": "The path of the file to write to"
+        },
+        "content": {
+          "type": "string",
+          "description": "The content to write to the file"
+        }
+      }
+    }
+  }
+}
+
 
 TOOL_MAPPER = {
-    'read' : execute_read
+    'read' : execute_read,
+    'write' : execute_write
 }
