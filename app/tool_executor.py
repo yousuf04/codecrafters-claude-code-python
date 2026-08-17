@@ -1,0 +1,8 @@
+import os
+
+def execute_read(file_path) : 
+    try :
+        file = open(file_path, 'r', encoding='utf-8')
+        return file.read()
+    except FileNotFoundError :
+        return "Error: The specified file could not be found."
