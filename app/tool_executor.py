@@ -10,4 +10,4 @@ def execute_read(file_path) :
 def execute_write(file_path, content) :
     file = open(file_path, 'w', encoding='utf-8')
     length = file.write(content)
-    return "Sucessfully completed write operation to the file "+file_path+" with "+length+" characters."
+    return f"Sucessfully completed write operation to the file {file_path} with {length} characters."
