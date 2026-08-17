@@ -22,7 +22,7 @@ def main():
     client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
 
     messages = [{"role": "user", "content": args.p}]
-    limit = 10
+    limit = 100
     while limit > 0:
         chat = client.chat.completions.create(
             model="anthropic/claude-haiku-4.5",
