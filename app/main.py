@@ -5,7 +5,7 @@ from openai import OpenAI
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
-from tool_definitions import READ_TOOL_SPEC, WRITE_TOOL_SPEC
+from tool_definitions import READ_TOOL_SPEC, WRITE_TOOL_SPEC, BASH_TOOL_SPEC
 from response_parser import parse_tools_response
 
 API_KEY = os.getenv("OPENROUTER_API_KEY")
@@ -27,7 +27,7 @@ def main():
         chat = client.chat.completions.create(
             model="anthropic/claude-haiku-4.5",
             messages=messages,
-            tools = [READ_TOOL_SPEC, WRITE_TOOL_SPEC]
+            tools = [READ_TOOL_SPEC, WRITE_TOOL_SPEC, BASH_TOOL_SPEC]
         )
         if not chat.choices or len(chat.choices) == 0:
             raise RuntimeError("no choices in response")

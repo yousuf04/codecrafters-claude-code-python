@@ -1,4 +1,4 @@
-from tool_executor import execute_read, execute_write
+from tool_executor import execute_read, execute_write, execute_command
 
 READ_TOOL_SPEC = {
   "type": "function",
@@ -40,8 +40,27 @@ WRITE_TOOL_SPEC = {
   }
 }
 
+BASH_TOOL_SPEC = {
+  "type": "function",
+  "function": {
+    "name": "bash",
+    "description": "Execute a shell command",
+    "parameters": {
+      "type": "object",
+      "required": ["command"],
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "The command to execute"
+        }
+      }
+    }
+  }
+}
+
 
 TOOL_MAPPER = {
     'read' : execute_read,
-    'write' : execute_write
+    'write' : execute_write,
+    'bash' : execute_command
 }
