@@ -15,7 +15,7 @@ def execute_write(file_path, content) :
 
 def execute_command(command) : 
     try :
-        output = subprocess.run(command, capture_output=True, text= True, timeout= 10)
+        output = subprocess.run(command, shell= True, capture_output=True, text= True, timeout= 10)
         return (
             "Command ran successfully"
             f"ExitCode: {output.returncode}"
