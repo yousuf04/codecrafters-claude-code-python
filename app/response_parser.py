@@ -7,6 +7,6 @@ def parse_tools_response(tool_calls) :
         tool_name = tool.function.name
         tool_args = json.loads(tool.function.arguments)
         content = TOOL_MAPPER[tool_name](**tool_args)
-        messages.append({'role': 'tool', 'tool_call_id' : tool.id, 'content' : content})
+        messages.append({'role': 'tool', 'tool_call_id' : tool.id, 'content' : str(content)})
     return messages
         
