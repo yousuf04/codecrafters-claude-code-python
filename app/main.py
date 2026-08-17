@@ -36,7 +36,7 @@ def main():
         if not chat.choices[0].message.tool_calls:
             return chat.choices[0].message.content
         else :
-            messages.append(parse_tools_response(chat.choices[0].message.tool_calls))
+            messages.extend(parse_tools_response(chat.choices[0].message.tool_calls))
         limit -= 1
 
 
