@@ -9,4 +9,4 @@ def execute_read(file_path) :
 
 def execute_write(file_path, content) :
     file = open(file_path, 'w', encoding='utf-8')
-    file.write(content)
+    return file.write(content)
