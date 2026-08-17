@@ -21,7 +21,7 @@ READ_TOOL_SPEC = {
 WRITE_TOOL_SPEC = {
   "type": "function",
   "function": {
-    "name": "Write",
+    "name": "write",
     "description": "Write content to a file",
     "parameters": {
       "type": "object",
