@@ -1,7 +1,5 @@
 from tool_executor import execute_read
 
-
-
 READ_TOOL_SPEC = {
   "type": "function",
   "function": {

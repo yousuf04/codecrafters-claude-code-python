@@ -3,6 +3,8 @@ import os
 import sys
 from openai import OpenAI
 
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 from tool_definitions import READ_TOOL_SPEC
 from response_parser import parse_response
 
