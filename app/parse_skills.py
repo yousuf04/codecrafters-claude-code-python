@@ -1,7 +1,7 @@
 from pathlib import Path
 import frontmatter
 
-SKILL_BASE_FOLDER = Path(__file__).resolve().parents[1] / ".claude" / "skills"
+SKILL_BASE_FOLDER = Path(__file__).cwd() / ".claude" / "skills"
 
 def parse_skills_frontmatter() : 
     if not SKILL_BASE_FOLDER.is_dir():
