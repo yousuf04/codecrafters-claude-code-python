@@ -27,9 +27,9 @@ def main():
         skill_name = prompt[1:].split(maxsplit=1)[0]
         skill_body = get_skill_body(skill_name)
         prompt=skill_body
-        print(f"Skill {skill_name} invoked")
+        print(f"Skill {skill_name} invoked", file=sys.stderr)
     else :
-        print("No skill invoked. Regular Prompt")
+        print("No skill invoked. Regular Prompt", file=sys.stderr)
     messages = [
         {"role": "system", "content":skill_system_prompt},
         {"role": "user", "content": prompt}
