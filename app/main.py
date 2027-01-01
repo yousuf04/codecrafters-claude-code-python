@@ -26,6 +26,7 @@ def main():
     if prompt.startswith("/") : 
         skill_name = prompt[1:].split(maxsplit=1)[0]
         skill_body = get_skill_body(skill_name)
+        prompt=skill_body
         print(f"Skill {skill_name} invoked")
     else :
         print("No skill invoked. Regular Prompt")
