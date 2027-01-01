@@ -7,7 +7,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from tool_definitions import READ_TOOL_SPEC, WRITE_TOOL_SPEC, BASH_TOOL_SPEC
 from response_parser import parse_tools_response
-from parse_skills import parse_skills_frontmatter
+from parse_skills import parse_skills_frontmatter, get_skill_body
 
 API_KEY = os.getenv("OPENROUTER_API_KEY")
 BASE_URL = os.getenv("OPENROUTER_BASE_URL", default="https://openrouter.ai/api/v1")
@@ -16,16 +16,22 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("-p", required=True)
     args = p.parse_args()
-
+    prompt = args.p.strip()
     if not API_KEY:
         raise RuntimeError("OPENROUTER_API_KEY is not set")
 
     client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
-    skill_system_prompt = f"You have access to the following skills:{parse_skills_frontmatter()}"
-    
+    skill_system_prompt = f"You have access to the following skills:\n\n{parse_skills_frontmatter()}"
+
+    if prompt.startswith("/") : 
+        skill_name = prompt[1:].split(maxsplit=1)[0]
+        skill_body = get_skill_body(skill_name)
+        print(f"Skill {skill_name} invoked")
+    else :
+        print("No skill invoked. Regular Prompt")
     messages = [
         {"role": "system", "content":skill_system_prompt},
-        {"role": "user", "content": args.p}
+        {"role": "user", "content": prompt}
         ]
     limit = 100
     while limit > 0:
